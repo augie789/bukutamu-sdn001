@@ -1,0 +1,65 @@
+PANDUAN HOSTING BUKU TAMU DIGITAL DI INFINITYFREE
+=================================================
+
+Isi paket:
+  htdocs/               -> isi web (versi PHP)
+  database/schema.sql   -> 5 tabel + 21 akun awal + 6 keperluan (tanpa data tamu)
+
+LANGKAH 1 - Buat akun hosting
+  1. Buka https://dash.infinityfree.com, daftar, lalu verifikasi email.
+  2. Klik "Create Account" > pilih "Subdomain" > ketik nama (mis. bukutamu-sdn001)
+     > pilih ekstensi (mis. .infinityfreeapp.com) > Create Account.
+  3. Tunggu sampai status akun "Active".
+
+LANGKAH 2 - Catat data MySQL
+  1. Di halaman akun (klik "Manage"), buka "MySQL Databases".
+  2. Ketik nama database: bukutamu  (huruf/angka saja) > Create Database.
+  3. Catat 4 data ini:
+       MySQL Hostname  (contoh: sql123.infinityfree.com)
+       MySQL Database  (contoh: if0_12345678_bukutamu)
+       MySQL Username  (contoh: if0_12345678)
+       Password        = password AKUN HOSTING (bagian "Account details", klik Show)
+                         BUKAN password login dash.infinityfree.com.
+
+LANGKAH 3 - Impor database
+  1. Di daftar database, klik "phpMyAdmin" pada database bukutamu.
+  2. Klik tab "Import" > Choose File > pilih database/schema.sql > klik "Import"/"Go".
+  3. Berhasil jika muncul 5 tabel: janji_temu, keperluan, kunjungan_tamu, pengguna, tamu.
+
+LANGKAH 4 - Upload file web
+  1. Di halaman akun, klik "File Manager", buka folder htdocs.
+  2. Hapus file bawaan di dalam htdocs (mis. index2.html).
+  3. Cara A: zip isi folder htdocs/, lalu Upload > pilih zip tersebut dengan opsi upload & extract (unzip).
+     Cara B (jika cara A gagal): pakai FileZilla. Data FTP ada di halaman akun
+     ("FTP details"). Seret SEMUA isi folder htdocs/ (termasuk file .htaccess)
+     ke folder htdocs di server.
+  4. Pastikan di dalam htdocs langsung ada: .htaccess, config.php, index.php, inc, static, storage.
+
+LANGKAH 5 - Isi config.php
+  Di File Manager, klik kanan config.php > Edit. Ganti 4 baris DB_ dan BASE_URL:
+     define('DB_HOST', 'sql123.infinityfree.com');
+     define('DB_NAME', 'if0_12345678_bukutamu');
+     define('DB_USER', 'if0_12345678');
+     define('DB_PASS', 'passwordAkunHosting');
+     define('BASE_URL', 'https://bukutamu-sdn001.infinityfreeapp.com');
+  Simpan.
+
+LANGKAH 6 - Coba
+  1. Buka https://namasitus-anda.infinityfreeapp.com  (subdomain baru bisa perlu beberapa menit).
+  2. Klik "Petugas" > masuk: tu1 / bukutamu123  (akun lain: kepsek, walikelas1a, dst.)
+  3. SEGERA ganti kata sandi: menu "Ganti sandi" (web ini bisa diakses publik).
+
+MASALAH UMUM
+  - "Tidak dapat terhubung ke basis data" -> cek 4 baris DB_ di config.php.
+  - "Tabel basis data belum ada"          -> Langkah 3 belum/gagal.
+  - Semua halaman selain beranda 404      -> ubah URL_RAPI ke false di config.php.
+  - Kamera pindai QR tidak menyala        -> buka situs dengan https://.
+  - QR layar tidak muncul di luar jam     -> normal (07:00-15:00, Senin-Sabtu).
+    Untuk demo di luar jam: ABAIKAN_JAM_LAYANAN ke true.
+
+YANG BERBEDA DARI VERSI PYTHON
+  - Surel tidak dikirim (InfinityFree memblokir pengiriman surel); isinya dicatat di storage/log_surel.log.
+    Pemberitahuan kedatangan untuk guru tetap muncul di halaman "Janji temu saya".
+  - Gambar QR dibuat di peramban (tampilan sama).
+  - Label kelompok (Scientific Method) diunggah lewat menu "Impor buku lama" (CSV), bukan perintah flask.
+  - Kata sandi semua akun direset ke bukutamu123.
