@@ -1,0 +1,8 @@
+config.local.php
+*.log
+!htdocs/storage/log_pindai.log
+!htdocs/storage/log_surel.log
+.DS_Store
+Thumbs.db
+*.xlsx
+*.zip
